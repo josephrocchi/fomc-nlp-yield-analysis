@@ -1,11 +1,7 @@
-# fomc-nlp-yield-analysis
-Empirical analysis of Federal Reserve FOMC statement sentiment and 2-Year Treasury yields (2021–2026)
-Central bank forward guidance plays a central role in shaping short-term interest rate
-expectations. This paper tests whether shifts in the tone of Federal Open Market
-Committee (FOMC) policy statements explain short-run movements in the U.S. 2-Year
-Treasury yield (DGS2) between January 2021 and December 2026. Using FinBERT, a
-financial language model, I score 48 scheduled-meeting statements and regress two-day
-yield changes on the change in tone between meetings (N = 47). The slope is 5.35 basis
-points (p = 0.648) and R2 is 0.005. I find no statistically significant linear relationship.
-This may reflect markets anticipating policy, weaknesses in applying FinBERT to central
-bank language, or both; this design cannot separate these explanations.
+## Overview
+
+This project investigates whether shifts in the written tone of Federal Open Market Committee (FOMC) policy statements carry measurable pricing power for short-term interest rate expectations, measured by two-day basis-point changes in the U.S. 2-Year Treasury constant maturity yield (`DGS2`) from January 2021 through December 2026. Covering the post-pandemic zero-lower-bound period, the 2022–2023 tightening cycle, and subsequent policy adjustments through late 2026, the study pairs natural language processing (NLP) with standard econometric testing to evaluate how much incremental signal comes from inter-meeting shifts in statement language alone.
+
+- **Sample & Data Alignment:** Combines 49 FOMC post-meeting policy statements retrieved from `federalreserve.gov` (January 27, 2021 – December 9, 2026, excluding voting rosters) with daily `DGS2` yields from FRED on active trading days. Computing inter-meeting tone changes and aligning complete two-day (`t-1` close to `t+1` close) yield windows yields `N = 47` paired observations.
+- **NLP Scoring & Regression Design:** Each statement is evaluated with `ProsusAI/finbert` to construct a net sentiment index (`P_pos - P_neg`) and an inter-meeting change measure (`ΔTone_t`), which is regressed via ordinary least squares (OLS) on two-day `DGS2` basis-point changes.
+- **Core Finding & Economic Takeaway:** Across `N = 47` observations, the OLS slope is `β_1 = 4.30` (`p = 0.712`) with `R² = 0.003` (`0.3%` of variance explained). Rather than treating a null finding as a failure, the paper interprets it as consistent with bond markets pricing policy expectations ahead of or alongside releases, two-day event windows bundling statement releases with Chair press conferences and Summary of Economic Projections (SEP) updates, and NLP/regime nuances—including mid-2026 statement shortening under Chair Kevin Warsh.
